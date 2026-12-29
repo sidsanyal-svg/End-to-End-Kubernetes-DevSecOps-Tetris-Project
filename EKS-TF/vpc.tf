@@ -1,27 +1,27 @@
 ﻿data "aws_vpc" "vpc" {
   filter {
-    name   = "tag:Name"
+    name   = "tag:name"
     values = [var.vpc-name]
   }
 }
 
 data "aws_internet_gateway" "igw" {
   filter {
-    name   = "tag:Name"
+    name   = "tag:name"
     values = [var.subnet-name]
   }
 }
 
 data "aws_subnet" "subnet" {
   filter {
-    name   = "tag:Name"
+    name   = "tag:name"
     values = [var.subnet-name]
   }
 }
 
 data "aws_security_group" "sg-default" {
    filter {
-    name   = "tag:Name"
+    name   = "tag:name"
     values = [var.security-group-name]
    }
 }
