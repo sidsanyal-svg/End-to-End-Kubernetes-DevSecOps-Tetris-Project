@@ -8,7 +8,7 @@
 data "aws_internet_gateway" "igw" {
   filter {
     name   = "tag:name"
-    values = [var.subnet-name]
+    values = [var.igw-name]
   }
 }
 
