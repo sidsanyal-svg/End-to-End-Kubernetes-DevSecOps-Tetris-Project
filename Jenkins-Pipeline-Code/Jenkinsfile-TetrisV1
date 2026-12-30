@@ -67,14 +67,14 @@
     stage('Docker Image Push') {
       steps {
         withDockerRegistry(credentialsId: 'docker', toolName: 'docker') {
-          sh 'docker tag tetrisv1 sidsanyal/tetrisv1:$(BUILD_NUMBER)'
+          sh 'docker tag tetrisv1 sidsanyal95/tetrisv1:$(BUILD_NUMBER)'
           sh 'docker push sidsanyal/tetrisv1:$(BUILD_NUMBER)'
         }
       }
     }
     stage('Trivy Image Scan') {
       steps {
-        sh 'trivy image sidsanyal/tetrisv1:$(BUILD_NUMBER) > trivyimage.txt'
+        sh 'trivy image sidsanyal95/tetrisv1:$(BUILD_NUMBER) > trivyimage.txt'
       }
     }
     stage('Checkout Code') {
