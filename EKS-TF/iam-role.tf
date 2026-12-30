@@ -23,7 +23,7 @@ resource "aws_iam_role" "NodeGroupRole" {
         Action = "sts:AssumeRole"
         Effect = "Allow"
         Principal = {
-          Service = "eks.amazonaws.com"
+          Service = "ec2.amazonaws.com"
         }
       },
     ]
