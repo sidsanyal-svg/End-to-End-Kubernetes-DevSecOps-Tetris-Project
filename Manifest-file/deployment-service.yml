@@ -26,8 +26,8 @@ metadata:
 spec:
   selector:
     app: tetris
+  type: LoadBalancer
   ports:
     - protocol: TCP
       port: 80
       targetPort: 3000
-    type: LoadBalancer
