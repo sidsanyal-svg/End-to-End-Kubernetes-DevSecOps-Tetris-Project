@@ -54,9 +54,24 @@ flowchart LR
 
 ## Key Learnings
 
-- Building a CI/CD pipeline with security checks included
-- Using Git as the source of truth for deployments
-- Troubleshooting real issues across Jenkins, Docker, Git and Kubernetes
+- A pipeline that works in one environment may fail in another, because tool versions and server settings differ.
+- Read the log first: the message usually points to the cause.
+- Jenkins tool settings and credentials live on the server, not in the repository.
+
+## Challenges and Fixes
+
+| Error | Cause | Fix |
+|---|---|---|
+| `package.json` not found, then `index.js` not found | Source files missing or in the wrong folders | Restored the expected React folder structure |
+| `Could not parse package.json` | Hidden byte order mark (BOM) in the file | Saved it as UTF-8 without BOM |
+| `Cannot find file './styles.css'` | File name did not match the import | Renamed `style.css` to `styles.css` |
+| `MalformedURLException` in Dependency-Check | No download URL in the tool installer | Corrected the installer settings in Jenkins |
+| Permission denied on the Docker socket | `jenkins` user not in the `docker` group | Added the user to the group and restarted Jenkins |
+| Docker client version too old | Jenkins downloaded an outdated client | Removed `toolName` and used the server's Docker |
+| SonarQube connection timed out | Jenkins could not reach the configured address | Updated the SonarQube server URL |
+| SonarQube installation not found | Server name in the pipeline did not match Jenkins | Used the configured name |
+| Invalid image tag, or image not found on push | Wrong variable syntax and mismatched username | Used `${BUILD_NUMBER}` and one Docker Hub username |
+| `git push` rejected | The pipeline had pushed new commits | Ran `git pull --rebase` before pushing |
 
 ## Note
 
