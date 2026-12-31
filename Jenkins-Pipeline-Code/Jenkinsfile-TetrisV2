@@ -59,7 +59,7 @@
         dir('Tetris-V2') {
           withDockerRegistry(credentialsId: 'docker', url: 'https://index.docker.io/v1/') {
             sh 'docker system prune -f'
-            sh 'docker build -t tetrisv1 .'
+            sh 'docker build -t tetrisv2 .'
           }
         }
       }
@@ -67,14 +67,14 @@
     stage('Docker Image Push') {
       steps {
         withDockerRegistry(credentialsId: 'docker', url: 'https://index.docker.io/v1/') {
-          sh 'docker tag tetrisv1 sidsanyal95/tetrisv1:${BUILD_NUMBER}'
-          sh 'docker push sidsanyal95/tetrisv1:${BUILD_NUMBER}'
+          sh 'docker tag tetrisv2 sidsanyal95/tetrisv2:${BUILD_NUMBER}'
+          sh 'docker push sidsanyal95/tetrisv2:${BUILD_NUMBER}'
         }
       }
     }
     stage('Trivy Image Scan') {
       steps {
-        sh 'trivy image sidsanyal95/tetrisv1:${BUILD_NUMBER} > trivyimage.txt'
+        sh 'trivy image sidsanyal95/tetrisv2:${BUILD_NUMBER} > trivyimage.txt'
       }
     }
     stage('Checkout Code') {
@@ -95,9 +95,9 @@
                git config user.name "sidsanyal-svg"
                BUILD_NUMBER=${BUILD_NUMBER}
                echo $BUILD_NUMBER
-               imageTag=$(grep -oP '(?<=tetrisv1:)[^ ]+' deployment-service.yml)
+               imageTag=$(grep -oP '(?<=tetrisv2:)[^ ]+' deployment-service.yml)
                echo $imageTag
-               sed -i "s/tetrisv1:${imageTag}/tetrisv1:${BUILD_NUMBER}/" deployment-service.yml
+               sed -i "s/tetrisv2:${imageTag}/tetrisv2:${BUILD_NUMBER}/" deployment-service.yml
                git add deployment-service.yml
                git commit -m "Update deployment Image to version \${BUILD_NUMBER}"
                git push https://${GITHUB_TOKEN}@github.com/${GIT_USER_NAME}/${GIT_REPO_NAME} HEAD:main
