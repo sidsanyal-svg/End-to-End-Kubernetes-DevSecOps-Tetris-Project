@@ -68,7 +68,7 @@
       steps {
         withDockerRegistry(credentialsId: 'docker', url: 'https://index.docker.io/v1/') {
           sh 'docker tag tetrisv1 sidsanyal95/tetrisv1:${BUILD_NUMBER}'
-          sh 'docker push sidsanyal/tetrisv1:${BUILD_NUMBER}'
+          sh 'docker push sidsanyal95/tetrisv1:${BUILD_NUMBER}'
         }
       }
     }
